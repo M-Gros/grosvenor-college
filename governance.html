@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Governance — Grosvenor College</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Aleo:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #b89a5a;
+      --gold-light: #d4b578;
+      --gold-bright: #c9a84c;
+      --navy: #0d1321;
+      --navy-mid: #1a2540;
+      --cream: #f7f5f0;
+      --forest: #1a3826;
+      --forest-mid: #22472f;
+    }
+
+    * { box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: #fff; color: #1c1c2e; margin: 0; }
+    h1, h2, h3, h4 { font-family: 'Aleo', serif; }
+
+    .nav-link { position: relative; }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold-light);
+      transition: width 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .nav-link:hover::after { width: 100%; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.2s, opacity 0.2s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+    .btn-gold {
+      background: linear-gradient(135deg, #c9a84c 0%, #e0c86e 50%, #b8892a 100%);
+      color: #0d1321; font-weight: 600;
+      box-shadow: 0 4px 18px rgba(185,154,90,0.38);
+    }
+    .btn-gold:hover { box-shadow: 0 8px 28px rgba(185,154,90,0.5); opacity: 0.95; }
+    .btn-outline { border: 1px solid rgba(255,255,255,0.2); color: white; }
+    .btn-outline:hover { border-color: rgba(255,255,255,0.45); }
+
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.65s cubic-bezier(0.25,0.46,0.45,0.94), transform 0.65s;
+    }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.08s; }
+    .reveal-delay-2 { transition-delay: 0.16s; }
+    .reveal-delay-3 { transition-delay: 0.24s; }
+    .reveal-delay-4 { transition-delay: 0.32s; }
+
+    .gold-rule { width: 40px; height: 2px; background: linear-gradient(90deg, var(--gold-bright), var(--gold-light)); border-radius: 2px; }
+
+    .grain::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+      opacity: 0.35; pointer-events: none; z-index: 1;
+    }
+
+    .nav-logo { height: 64px; width: auto; }
+    @media (min-width: 768px) { .nav-logo { height: 72px; } }
+
+    #mobile-menu { display: none; }
+    #mobile-menu.open { display: block; }
+
+    .nav-dropdown { position: relative; }
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 12px);
+      left: 50%;
+      transform: translateX(-50%);
+      min-width: 200px;
+      background: rgba(13,19,33,0.97);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 10px;
+      padding: 8px;
+      z-index: 100;
+    }
+    .dropdown-menu.open { display: block; }
+    .dropdown-item {
+      display: block;
+      padding: 9px 14px;
+      border-radius: 7px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      transition: background 0.15s, color 0.15s;
+      white-space: nowrap;
+    }
+    .dropdown-item:hover { background: rgba(255,255,255,0.07); color: white; }
+    .dropdown-item.active { color: var(--gold-light); }
+
+    /* Regulator row */
+    .reg-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 20px;
+      border-radius: 12px;
+      background: var(--forest);
+      color: rgba(255,255,255,0.9);
+      text-decoration: none;
+      transition: background 0.22s, transform 0.22s cubic-bezier(0.25,0.46,0.45,0.94), box-shadow 0.22s;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+    }
+    .reg-row:hover {
+      background: var(--forest-mid);
+      transform: translateX(5px);
+      box-shadow: 0 4px 18px rgba(0,0,0,0.24);
+    }
+    .reg-row-num {
+      width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700;
+      background: rgba(185,154,90,0.18);
+      color: var(--gold-light);
+      border: 1px solid rgba(185,154,90,0.32);
+    }
+    .reg-row-text { flex: 1; font-size: 13px; font-weight: 500; line-height: 1.4; }
+    .reg-row-arrow { opacity: 0.4; flex-shrink: 0; transition: opacity 0.2s, transform 0.2s; }
+    .reg-row:hover .reg-row-arrow { opacity: 0.75; transform: translateX(3px); }
+
+    /* Callout banner */
+    .callout-banner {
+      background: linear-gradient(135deg, #0f1f14 0%, #1a3826 50%, #0f1f14 100%);
+      border-top: 1px solid rgba(185,154,90,0.15);
+      border-bottom: 1px solid rgba(185,154,90,0.15);
+    }
+
+    /* Info card */
+    .info-card {
+      background: white;
+      border-radius: 18px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 6px 20px rgba(0,0,0,0.07);
+      overflow: hidden;
+    }
+    .info-card-header {
+      background: linear-gradient(135deg, var(--forest) 0%, #254a32 100%);
+      padding: 20px 24px;
+    }
+
+    /* University tile */
+    .uni-tile {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 18px 14px;
+      border-radius: 10px;
+      background: var(--forest);
+      color: rgba(255,255,255,0.88);
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.5;
+      min-height: 70px;
+      border: 1px solid rgba(255,255,255,0.07);
+      transition: background 0.22s, transform 0.22s cubic-bezier(0.25,0.46,0.45,0.94), box-shadow 0.22s;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    .uni-tile:hover {
+      background: var(--forest-mid);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.24);
+    }
+
+    /* EC banner */
+    .ec-banner {
+      background: #0d1321;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    /* Accreditation logo treatment */
+    .accred-logo-item {
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px 28px;
+      background: white;
+      border-radius: 14px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05), 0 4px 14px rgba(0,0,0,0.07);
+      transition: transform 0.25s cubic-bezier(0.25,0.46,0.45,0.94), box-shadow 0.25s;
+    }
+    .accred-logo-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 4px 6px rgba(0,0,0,0.06), 0 12px 28px rgba(0,0,0,0.11);
+    }
+
+    input:focus { outline: none; }
+  </style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50" style="background: rgba(13,19,33,0.72); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-bottom: 1px solid rgba(255,255,255,0.06);">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 flex items-center justify-between h-20">
+
+    <a href="index.html" class="focus-visible:outline-none">
+      <img src="brand-assets/GC Invert (4).png" alt="Grosvenor College" class="nav-logo">
+    </a>
+
+    <div class="hidden lg:flex items-center gap-8">
+      <a href="about.html" class="nav-link text-white/75 hover:text-white text-sm font-medium transition-colors duration-200">About Us</a>
+      <div id="courses-nav-trigger" class="nav-dropdown flex items-center">
+        <a href="index.html#faculties" class="nav-link text-white/75 hover:text-white text-sm font-medium transition-colors duration-200 flex items-center gap-1">
+          Courses
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.5;"><polyline points="6 9 12 15 18 9"/></svg>
+        </a>
+        <div class="dropdown-menu">
+          <a href="education.html" class="dropdown-item">Education</a>
+          <a href="executive-education.html" class="dropdown-item">Executive Education</a>
+          <a href="health.html" class="dropdown-item">Health</a>
+          <a href="technology.html" class="dropdown-item">Technology</a>
+        </div>
+      </div>
+      <a href="governance.html" class="nav-link text-sm font-medium transition-colors duration-200" style="color: var(--gold-light);">Governance</a>
+      <a href="index.html#" class="nav-link text-white/75 hover:text-white text-sm font-medium transition-colors duration-200">Partners</a>
+      <a href="charity.html" class="nav-link text-white/75 hover:text-white text-sm font-medium transition-colors duration-200">Charity</a>
+      <a href="contact.html" class="nav-link text-white/75 hover:text-white text-sm font-medium transition-colors duration-200">Contact Us</a>
+    </div>
+
+    <a href="index.html#faculties" class="btn btn-gold hidden lg:inline-flex px-5 py-2.5 rounded-md text-sm">
+      View Programmes
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+
+    <button id="hamburger" class="lg:hidden flex flex-col gap-1.5 focus-visible:outline-none" aria-label="Open menu">
+      <span class="w-6 h-0.5 bg-white rounded"></span>
+      <span class="w-6 h-0.5 bg-white rounded"></span>
+      <span class="w-4 h-0.5 bg-white rounded"></span>
+    </button>
+  </div>
+
+  <div id="mobile-menu" style="background: rgba(13,19,33,0.98); backdrop-filter: blur(20px); border-top: 1px solid rgba(255,255,255,0.06);">
+    <div class="max-w-7xl mx-auto px-6 py-6 flex flex-col gap-4">
+      <a href="about.html" class="text-white/80 text-sm font-medium">About Us</a>
+      <a href="index.html#faculties" class="text-white/80 text-sm font-medium">Courses</a>
+      <a href="education.html" class="text-sm font-medium pl-4" style="color: var(--gold-light);">↳ Education</a>
+      <a href="executive-education.html" class="text-sm font-medium pl-4" style="color: var(--gold-light);">↳ Executive Education</a>
+      <a href="health.html" class="text-sm font-medium pl-4" style="color: var(--gold-light);">↳ Health</a>
+      <a href="technology.html" class="text-sm font-medium pl-4" style="color: var(--gold-light);">↳ Technology</a>
+      <a href="governance.html" class="text-sm font-medium" style="color: var(--gold-light);">Governance</a>
+      <a href="index.html#" class="text-white/80 text-sm font-medium">Partners</a>
+      <a href="charity.html" class="text-white/80 text-sm font-medium">Charity</a>
+      <a href="contact.html" class="text-white/80 text-sm font-medium">Contact Us</a>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ===== HERO ===== -->
+<section class="relative grain overflow-hidden" style="background: var(--navy); min-height: 460px; display: flex; flex-direction: column; justify-content: flex-end;">
+  <div class="absolute inset-0" style="z-index:0;">
+    <img src="brand-assets/financial-advisor-holding-presentation-company-boardroom.jpg" alt="" class="w-full h-full object-cover" style="opacity: 0.32; object-position: center 35%;">
+    <div class="absolute inset-0" style="background: linear-gradient(165deg, rgba(13,19,33,0.45) 0%, rgba(13,19,33,0.72) 50%, rgba(13,19,33,0.98) 100%);"></div>
+    <div class="absolute inset-0" style="background: radial-gradient(ellipse at 80% 15%, rgba(26,56,38,0.28) 0%, transparent 55%), radial-gradient(ellipse at 10% 75%, rgba(185,154,90,0.10) 0%, transparent 45%);"></div>
+  </div>
+
+  <!-- Decorative vertical line -->
+  <div class="absolute left-0 top-0 bottom-0 w-1" style="background: linear-gradient(180deg, transparent, rgba(185,154,90,0.5), transparent); z-index: 2;"></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 pt-36 pb-0 w-full">
+    <div class="flex items-center gap-2 mb-6">
+      <a href="index.html" class="flex items-center gap-1.5 text-xs text-white/40 hover:text-white/70 transition-colors duration-200 font-medium">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Home
+      </a>
+      <span class="text-white/20 text-xs">/</span>
+      <span class="text-xs font-medium" style="color: var(--gold-light);">Governance</span>
+    </div>
+
+    <div class="inline-flex items-center gap-2 mb-5 px-3.5 py-1.5 rounded-full border text-xs font-medium"
+         style="border-color: rgba(185,154,90,0.38); color: var(--gold-light); background: rgba(185,154,90,0.08); letter-spacing: 0.1em;">
+      <span class="w-1.5 h-1.5 rounded-full" style="background: var(--gold-light);"></span>
+      QUALITY &amp; ACCREDITATION
+    </div>
+
+    <h1 class="text-4xl sm:text-5xl lg:text-7xl font-bold text-white leading-none mb-5" style="letter-spacing: -0.03em;">
+      Governance
+    </h1>
+    <p class="text-base lg:text-lg text-white/50 font-light mb-12" style="max-width: 540px; line-height: 1.65;">
+      Our qualifications are regulated and quality-assured by the most respected awarding and accreditation bodies in the United Kingdom.
+    </p>
+
+    <!-- Hero stat strip -->
+    <div class="flex flex-wrap gap-0" style="border-top: 1px solid rgba(255,255,255,0.09);">
+      <div class="flex items-center gap-3 px-0 py-5 pr-10">
+        <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style="background: rgba(185,154,90,0.14); border: 1px solid rgba(185,154,90,0.28);">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--gold-light);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div>
+          <div class="text-lg font-bold text-white" style="letter-spacing: -0.02em;">4</div>
+          <div class="text-xs text-white/35 uppercase tracking-wider" style="letter-spacing: 0.1em;">UK Regulators</div>
+        </div>
+      </div>
+      <div class="hidden sm:block w-px self-stretch my-4" style="background: rgba(255,255,255,0.08);"></div>
+      <div class="flex items-center gap-3 px-0 sm:px-10 py-5 pr-10 sm:pr-10">
+        <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style="background: rgba(185,154,90,0.14); border: 1px solid rgba(185,154,90,0.28);">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--gold-light);"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        </div>
+        <div>
+          <div class="text-lg font-bold text-white" style="letter-spacing: -0.02em;">12+</div>
+          <div class="text-xs text-white/35 uppercase tracking-wider" style="letter-spacing: 0.1em;">Partner Universities</div>
+        </div>
+      </div>
+      <div class="hidden sm:block w-px self-stretch my-4" style="background: rgba(255,255,255,0.08);"></div>
+      <div class="flex items-center gap-3 px-0 sm:px-10 py-5">
+        <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style="background: rgba(185,154,90,0.14); border: 1px solid rgba(185,154,90,0.28);">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--gold-light);"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        </div>
+        <div>
+          <div class="text-lg font-bold text-white" style="letter-spacing: -0.02em;">Full</div>
+          <div class="text-xs text-white/35 uppercase tracking-wider" style="letter-spacing: 0.1em;">FAB Member</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== REGULATORS ===== -->
+<section class="py-16 lg:py-24" style="background: var(--cream);">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+
+    <!-- Section label — full width, outside the grid -->
+    <div class="mb-8 reveal">
+      <div class="text-xs font-semibold uppercase tracking-widest mb-3" style="color: var(--gold); letter-spacing: 0.16em;">Regulatory Framework</div>
+      <div class="gold-rule"></div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+
+      <!-- Left -->
+      <div class="lg:col-span-5 reveal reveal-delay-1">
+        <h2 class="text-3xl lg:text-4xl font-bold leading-tight mb-6" style="color: var(--navy); letter-spacing: -0.022em;">
+          Four government-sponsored<br><em>qualifications regulators</em>
+        </h2>
+
+        <!-- Accreditation logos — aligned with heading -->
+        <div class="grid grid-cols-2 gap-3 mb-8">
+          <div class="accred-logo-item" style="min-height: 72px;">
+            <img src="brand-assets/gs-CCEA_(Council_for_the_Curriculum,_Examinations_&_Assessment)_logo.png" alt="CCEA" style="height: 44px; width: auto; object-fit: contain; mix-blend-mode: multiply;">
+          </div>
+          <div class="accred-logo-item" style="min-height: 72px;">
+            <img src="brand-assets/gs-Ofqual_logo_2018.png" alt="Ofqual" style="height: 40px; width: auto; object-fit: contain; mix-blend-mode: multiply;">
+          </div>
+          <div class="accred-logo-item" style="min-height: 72px;">
+            <img src="brand-assets/gs-Qwlogo.png" alt="Qualifications Wales" style="height: 52px; width: auto; object-fit: contain; mix-blend-mode: multiply;">
+          </div>
+          <div class="accred-logo-item" style="min-height: 72px;">
+            <img src="brand-assets/gs-sqa.png" alt="SQA" style="height: 44px; width: auto; object-fit: contain; mix-blend-mode: multiply;">
+          </div>
+        </div>
+
+        <p class="text-sm text-gray-500" style="line-height: 1.78;">
+          In the United Kingdom, qualifications are overseen by four independent government-sponsored regulators — one for each nation. EduQual operates within this framework, ensuring every programme meets the rigorous standards set by these bodies.
+        </p>
+      </div>
+
+      <!-- Right: regulator rows -->
+      <div class="lg:col-span-7 flex flex-col gap-3 reveal reveal-delay-1">
+        <a href="https://ccea.org.uk" target="_blank" rel="noopener" class="reg-row">
+          <div class="reg-row-num">01</div>
+          <div class="reg-row-text">
+            <div class="font-semibold text-white mb-0.5" style="font-size: 13px;">CCEA</div>
+            <div style="color: rgba(255,255,255,0.55); font-size: 12px;">Council for the Curriculum, Examinations and Assessment</div>
+          </div>
+          <svg class="reg-row-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="https://www.gov.uk/government/organisations/ofqual" target="_blank" rel="noopener" class="reg-row">
+          <div class="reg-row-num">02</div>
+          <div class="reg-row-text">
+            <div class="font-semibold text-white mb-0.5" style="font-size: 13px;">Ofqual</div>
+            <div style="color: rgba(255,255,255,0.55); font-size: 12px;">Office of Qualifications and Examinations Regulation</div>
+          </div>
+          <svg class="reg-row-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="https://www.qualificationswales.org" target="_blank" rel="noopener" class="reg-row">
+          <div class="reg-row-num">03</div>
+          <div class="reg-row-text">
+            <div class="font-semibold text-white mb-0.5" style="font-size: 13px;">Qualifications Wales</div>
+            <div style="color: rgba(255,255,255,0.55); font-size: 12px;">The independent qualifications regulator for Wales</div>
+          </div>
+          <svg class="reg-row-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="https://www.sqa.org.uk/sqa/70972.html" target="_blank" rel="noopener" class="reg-row">
+          <div class="reg-row-num">04</div>
+          <div class="reg-row-text">
+            <div class="font-semibold text-white mb-0.5" style="font-size: 13px;">SQA Accreditation</div>
+            <div style="color: rgba(255,255,255,0.55); font-size: 12px;">Scottish Qualifications Authority — accreditation body for Scotland</div>
+          </div>
+          <svg class="reg-row-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+
+        <!-- SQA notice card -->
+        <div class="mt-3 rounded-xl p-5" style="background: rgba(26,56,38,0.08); border: 1px solid rgba(26,56,38,0.16);">
+          <div class="flex items-start gap-3">
+            <div class="w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5" style="background: rgba(185,154,90,0.14); border: 1px solid rgba(185,154,90,0.28);">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--gold);"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            </div>
+            <p class="text-xs text-gray-500" style="line-height: 1.7;">
+              EduQual is recognised as an awarding body by SQA Accreditation. You can find us on the SQA accreditation list of approved awarding bodies
+              <a href="https://www.sqa.org.uk/sqa/70972.html" target="_blank" rel="noopener" style="color: var(--gold); font-weight: 600; text-decoration: underline; text-underline-offset: 2px;">here</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== SCQF & QAA ===== -->
+<section class="py-16 lg:py-20" style="background: #fff;">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+
+    <div class="mb-12 reveal">
+      <div class="text-xs font-semibold uppercase tracking-widest mb-3" style="color: var(--gold); letter-spacing: 0.16em;">Frameworks</div>
+      <div class="gold-rule mb-6"></div>
+      <h2 class="text-3xl lg:text-4xl font-bold" style="color: var(--navy); letter-spacing: -0.022em;">Quality Frameworks</h2>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+      <!-- SCQF card -->
+      <div class="info-card reveal reveal-delay-1">
+        <div class="info-card-header">
+          <div class="flex items-center gap-3 mb-1">
+            <div class="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0" style="background: rgba(185,154,90,0.18); border: 1px solid rgba(185,154,90,0.3);">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--gold-light);"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+            </div>
+            <div>
+              <div class="text-xs font-bold uppercase tracking-widest" style="color: var(--gold-light); letter-spacing: 0.14em;">SCQF</div>
+              <div class="text-white font-semibold text-sm" style="font-family: 'Aleo', serif;">Scottish Credit and Qualifications Framework</div>
+            </div>
+          </div>
+        </div>
+        <div class="p-7">
+          <p class="text-sm text-gray-500" style="line-height: 1.82;">
+            The SCQF is a partnership whose members include the Quality Assurance Agency for Higher Education, Universities Scotland, the Scottish Funding Council, Scotland. SQA and its SCQF Partnership Credit Rating Body (CRB) and so on; many national awarding bodies and professional bodies have their qualifications credit rated and placed on the SCQF including EduQual. EduQual credit-rated qualifications can be found on the SCQF Qualifications Database.
+          </p>
+        </div>
+      </div>
+
+      <!-- QAA card -->
+      <div class="info-card reveal reveal-delay-2">
+        <div class="info-card-header">
+          <div class="flex items-center gap-3 mb-1">
+            <div class="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0" style="background: rgba(185,154,90,0.18); border: 1px solid rgba(185,154,90,0.3);">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--gold-light);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <div>
+              <div class="text-xs font-bold uppercase tracking-widest" style="color: var(--gold-light); letter-spacing: 0.14em;">QAA</div>
+              <div class="text-white font-semibold text-sm" style="font-family: 'Aleo', serif;">Quality Assurance Agency for Higher Education</div>
+            </div>
+          </div>
+        </div>
+        <div class="p-7">
+          <p class="text-sm text-gray-500" style="line-height: 1.82;">
+            The QAA works across all four nations of the United Kingdom to protect the interests of students and improve the quality of their higher education experience. As the body entrusted with reviewing the quality of UK higher education, the QAA sets the benchmark for standards in the UK and abroad, including the United Kingdom Quality Code for Higher Education and the Frameworks for Higher Education Qualifications (FHEQ).
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== EUROPEAN COMMISSION ===== -->
+<section class="relative overflow-hidden py-14 lg:py-20" style="background: var(--navy);">
+  <div class="absolute inset-0" style="background: radial-gradient(ellipse at 20% 50%, rgba(26,56,38,0.35) 0%, transparent 55%), radial-gradient(ellipse at 80% 50%, rgba(185,154,90,0.06) 0%, transparent 50%);"></div>
+  <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="flex flex-col lg:flex-row items-center gap-8 lg:gap-16">
+      <div class="w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0" style="background: rgba(185,154,90,0.12); border: 1px solid rgba(185,154,90,0.28);">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--gold-light);"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      </div>
+      <div class="flex-1 text-center lg:text-left">
+        <div class="text-xs font-semibold uppercase tracking-widest mb-2" style="color: var(--gold); letter-spacing: 0.16em;">European Union</div>
+        <h3 class="text-xl lg:text-2xl font-bold text-white mb-2" style="letter-spacing: -0.015em;">Compare National Qualifications Frameworks</h3>
+        <p class="text-sm text-white/45" style="line-height: 1.65;">
+          The European Commission website allows you to compare national qualifications frameworks across EU member states and partner countries.
+        </p>
+      </div>
+      <a href="https://europa.eu/europass/en/compare-qualifications" target="_blank" rel="noopener"
+         class="btn btn-outline flex-shrink-0 px-6 py-3 rounded-md text-sm font-semibold whitespace-nowrap">
+        Visit EC Website
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== FAB MEMBERSHIP ===== -->
+<section class="py-12 lg:py-16" style="background: var(--cream);">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="rounded-2xl overflow-hidden reveal" style="background: linear-gradient(135deg, var(--forest) 0%, #1f4530 50%, var(--forest) 100%); box-shadow: 0 4px 6px rgba(0,0,0,0.07), 0 16px 40px rgba(0,0,0,0.14);">
+      <div class="px-8 py-8 lg:px-12 lg:py-10 flex flex-col lg:flex-row items-center gap-8">
+        <div class="w-16 h-16 rounded-2xl flex items-center justify-center flex-shrink-0" style="background: rgba(185,154,90,0.15); border: 1px solid rgba(185,154,90,0.3);">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color: var(--gold-light);"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="flex-1 text-center lg:text-left">
+          <div class="text-xs font-bold uppercase tracking-widest mb-2" style="color: var(--gold-light); letter-spacing: 0.18em;">Full Membership</div>
+          <h3 class="text-xl lg:text-2xl font-bold text-white mb-2" style="letter-spacing: -0.015em;">UK Federation of Awarding Bodies</h3>
+          <p class="text-sm" style="color: rgba(255,255,255,0.55); line-height: 1.65;">
+            EduQual is a full member of the UK Federation of Awarding Bodies (FAB) — the professional association representing awarding organisations in the UK. You can find us listed on the FAB member directory.
+          </p>
+        </div>
+        <a href="https://www.awarding.org.uk" target="_blank" rel="noopener"
+           class="btn btn-gold flex-shrink-0 px-6 py-3 rounded-md text-sm whitespace-nowrap">
+          View Listing
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== TOP-UP DEGREES ===== -->
+<section class="py-16 lg:py-24" style="background: #fff;">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+
+    <div class="mb-12 reveal">
+      <div class="text-xs font-semibold uppercase tracking-widest mb-3" style="color: var(--gold); letter-spacing: 0.16em;">Progression Pathways</div>
+      <div class="gold-rule mb-6"></div>
+      <h2 class="text-3xl lg:text-4xl font-bold mb-5" style="color: var(--navy); letter-spacing: -0.022em;">Top-Up to a Degree</h2>
+      <p class="text-base text-gray-500" style="max-width: 660px; line-height: 1.72;">
+        Holders of EduQual SCQF credit-rated Diplomas can 'top up' to Degrees awarded by many British and international universities, including, but not limited to:
+      </p>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 reveal reveal-delay-1">
+      <div class="uni-tile">Anglia Ruskin University</div>
+      <div class="uni-tile">Bath Spa University</div>
+      <div class="uni-tile">Birgu University of Business and Entrepreneurship</div>
+      <div class="uni-tile">University of Bolton</div>
+      <div class="uni-tile">University of Glasgow</div>
+      <div class="uni-tile">University of Dundee</div>
+      <div class="uni-tile">University of East London</div>
+      <div class="uni-tile">Edinburgh Napier University</div>
+      <div class="uni-tile">London Metropolitan University</div>
+      <div class="uni-tile">Staffordshire University</div>
+      <div class="uni-tile">University of Northampton</div>
+      <div class="uni-tile">University of South Wales</div>
+    </div>
+
+    <p class="text-xs text-gray-400 mt-6 reveal" style="line-height: 1.7;">
+      The above list is indicative only and is subject to change. Please contact us to discuss your specific progression pathway.
+    </p>
+
+  </div>
+</section>
+
+
+<!-- ===== FOOTER ===== -->
+<footer style="background: #07091a;" class="pt-16 pb-8">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-12 pb-12" style="border-bottom: 1px solid rgba(255,255,255,0.07);">
+
+      <div class="md:col-span-5">
+        <div class="mb-5">
+          <img src="brand-assets/GC Invert (4).png" alt="Grosvenor College" style="height: 64px; width: auto;">
+        </div>
+        <p class="text-sm text-white/35 leading-relaxed mb-6" style="line-height: 1.72; max-width: 300px;">
+          Delivering premium, accredited, and real-world postgraduate education to ambitious professionals worldwide.
+        </p>
+        <div class="space-y-1.5">
+          <div class="text-xs font-semibold uppercase tracking-wider mb-2" style="color: rgba(255,255,255,0.3); letter-spacing: 0.12em;">Location</div>
+          <div class="text-xs text-white/30">66 Harley Street, London, UK, W1G 7HD</div>
+          <div class="text-xs font-semibold uppercase tracking-wider mt-3 mb-2" style="color: rgba(255,255,255,0.3); letter-spacing: 0.12em;">Contact</div>
+          <div class="text-xs text-white/30"><a href="mailto:info@grosvenorcollege.com" class="hover:text-white/60 transition-colors">info@grosvenorcollege.com</a></div>
+          <div class="text-xs text-white/30"><a href="tel:+442070825866" class="hover:text-white/60 transition-colors">+44 207 082 5866</a></div>
+        </div>
+      </div>
+
+      <div class="md:col-span-3">
+        <div class="text-xs font-semibold uppercase tracking-widest text-white/40 mb-5" style="letter-spacing: 0.14em;">Quick Links</div>
+        <ul class="space-y-3">
+          <li><a href="about.html" class="text-sm text-white/35 hover:text-white/70 transition-colors duration-200">About Us</a></li>
+          <li><a href="index.html#faculties" class="text-sm text-white/35 hover:text-white/70 transition-colors duration-200">Our Faculties</a></li>
+          <li><a href="education.html" class="text-sm text-white/35 hover:text-white/70 transition-colors duration-200">Education</a></li>
+          <li><a href="health.html" class="text-sm text-white/35 hover:text-white/70 transition-colors duration-200">Health</a></li>
+          <li><a href="technology.html" class="text-sm text-white/35 hover:text-white/70 transition-colors duration-200">Technology</a></li>
+          <li><a href="governance.html" class="text-sm text-white/35 hover:text-white/70 transition-colors duration-200">Governance</a></li>
+          <li><a href="contact.html" class="text-sm text-white/35 hover:text-white/70 transition-colors duration-200">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-4">
+        <div class="text-xs font-semibold uppercase tracking-widest text-white/40 mb-5" style="letter-spacing: 0.14em;">Stay Updated</div>
+        <p class="text-sm text-white/35 mb-5" style="line-height: 1.65;">Subscribe to receive news, events, and programme updates from Grosvenor College.</p>
+        <div class="flex rounded-md overflow-hidden" style="border: 1px solid rgba(255,255,255,0.1);">
+          <input id="footer-email" type="email" placeholder="Your email address"
+            class="flex-1 px-4 py-3 text-sm text-white bg-transparent focus:bg-white/5 transition-colors"
+            style="font-family: 'Inter', sans-serif; min-width: 0;">
+          <button id="footer-subscribe-btn" class="px-5 py-3 text-sm font-semibold flex-shrink-0 transition-opacity hover:opacity-90 active:opacity-80"
+            style="background: linear-gradient(135deg, #c9a84c, #e0c86e); color: #0d1321;">
+            Subscribe
+          </button>
+        </div>
+        <p id="footer-subscribe-msg" style="display:none; color: #86efac; font-size: 13px; margin-top: 10px;">You're subscribed — thank you!</p>
+      </div>
+
+    </div>
+
+    <div class="pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="text-xs text-white/20">&copy; 2026 Grosvenor College. All rights reserved.</p>
+      <div class="flex items-center gap-6">
+        <a href="#" class="text-xs text-white/20 hover:text-white/45 transition-colors duration-200">Privacy Policy</a>
+        <a href="#" class="text-xs text-white/20 hover:text-white/45 transition-colors duration-200">Terms of Use</a>
+        <a href="#" class="text-xs text-white/20 hover:text-white/45 transition-colors duration-200">Cookie Policy</a>
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  hamburger.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+  mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  const footerSubscribeBtn = document.getElementById('footer-subscribe-btn');
+  if (footerSubscribeBtn) {
+    footerSubscribeBtn.addEventListener('click', async () => {
+      const emailInput = document.getElementById('footer-email');
+      const msg = document.getElementById('footer-subscribe-msg');
+      const email = emailInput.value.trim();
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        emailInput.style.outline = '2px solid #f87171';
+        setTimeout(() => emailInput.style.outline = '', 2000);
+        return;
+      }
+      footerSubscribeBtn.disabled = true;
+      footerSubscribeBtn.textContent = '…';
+      const data = new FormData();
+      data.append('email', email);
+      try {
+        const res = await fetch('https://formspree.io/f/mvzdkbpg', { method: 'POST', body: data, headers: { 'Accept': 'application/json' } });
+        if (res.ok) { msg.style.display = 'block'; emailInput.value = ''; }
+      } catch (_) {}
+      footerSubscribeBtn.disabled = false;
+      footerSubscribeBtn.textContent = 'Subscribe';
+    });
+  }
+
+  const coursesNavTrigger = document.getElementById('courses-nav-trigger');
+  if (coursesNavTrigger) {
+    const coursesMenu = coursesNavTrigger.querySelector('.dropdown-menu');
+    const coursesTriggerLink = coursesNavTrigger.querySelector('a');
+    coursesTriggerLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      coursesMenu.classList.toggle('open');
+    });
+    document.addEventListener('click', (e) => {
+      if (!coursesNavTrigger.contains(e.target)) coursesMenu.classList.remove('open');
+    });
+  }
+</script>
+
+</body>
+</html>

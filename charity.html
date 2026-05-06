@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Charity — Grosvenor College</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Aleo:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #b89a5a;
+      --gold-light: #d4b578;
+      --gold-bright: #c9a84c;
+      --navy: #0d1321;
+      --navy-mid: #1a2540;
+      --cream: #f7f5f0;
+      --forest: #3a4a35;
+    }
+
+    * { box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: #fff; color: #1c1c2e; margin: 0; }
+    h1, h2, h3, h4 { font-family: 'Aleo', serif; }
+
+    .nav-link { position: relative; }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold-light);
+      transition: width 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .nav-link:hover::after { width: 100%; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.2s, opacity 0.2s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+    .btn-gold {
+      background: linear-gradient(135deg, #c9a84c 0%, #e0c86e 50%, #b8892a 100%);
+      color: #0d1321; font-weight: 600;
+      box-shadow: 0 4px 18px rgba(185,154,90,0.38);
+    }
+    .btn-gold:hover { box-shadow: 0 8px 28px rgba(185,154,90,0.5); opacity: 0.95; }
+    .btn-outline-dark { border: 1px solid rgba(58,74,53,0.35); color: var(--forest); background: transparent; }
+    .btn-outline-dark:hover { border-color: var(--forest); background: rgba(58,74,53,0.05); }
+    .btn-outline { border: 1px solid rgba(255,255,255,0.2); color: white; }
+    .btn-outline:hover { border-color: rgba(255,255,255,0.45); }
+
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.65s cubic-bezier(0.25,0.46,0.45,0.94), transform 0.65s;
+    }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.08s; }
+    .reveal-delay-2 { transition-delay: 0.16s; }
+    .reveal-delay-3 { transition-delay: 0.24s; }
+
+    .gold-rule { width: 40px; height: 2px; background: linear-gradient(90deg, var(--gold-bright), var(--gold-light)); border-radius: 2px; }
+
+    .nav-logo { height: 64px; width: auto; }
+    @media (min-width: 768px) { .nav-logo { height: 72px; } }
+
+    #mobile-menu { display: none; }
+    #mobile-menu.open { display: block; }
+
+    .nav-dropdown { position: relative; }
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 12px);
+      left: 50%;
+      transform: translateX(-50%);
+      min-width: 200px;
+      background: rgba(13,19,33,0.97);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 10px;
+      padding: 8px;
+      z-index: 100;
+    }
+    .dropdown-menu.open { display: block; }
+    .dropdown-item {
+      display: block;
+      padding: 9px 14px;
+      border-radius: 7px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      transition: background 0.15s, color 0.15s;
+      white-space: nowrap;
+    }
+    .dropdown-item:hover { background: rgba(255,255,255,0.07); color: white; }
+    .dropdown-item.active { color: var(--gold-light); }
+
+    .circle-img {
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.22), 0 2px 8px rgba(0,0,0,0.14);
+    }
+
+    input:focus { outline: none; }
+
+    .story-sidebar-card {
+      background: #fff;
+      border: 1px solid rgba(58,74,53,0.18);
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05), 0 8px 28px rgba(0,0,0,0.07);
+    }
+
+    .value-card {
+      border: 1px solid rgba(58,74,53,0.2);
+      border-radius: 10px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .value-card:hover {
+      border-color: var(--gold);
+      box-shadow: 0 4px 18px rgba(185,154,90,0.12);
+    }
+
+    .partner-card {
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(12px);
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50" style="background: rgba(13,19,33,0.72); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-bottom: 1px solid rgba(255,255,255,0.06);">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 flex items-center justify-between h-20">
+
+    <a href="index.html" class="focus-visible:outline-none">
+      <img src="brand-assets/GC Invert (4).png" alt="Grosvenor College" class="nav-logo">
+    </a>
+
+    <div class="hidden lg:flex items-center gap-8">
+      <a href="about.html" class="nav-link text-white/75 hover:text-white text-sm font-medium transition-colors duration-200">About Us</a>
+
+      <div id="courses-nav-trigger" class="nav-dropdown flex items-center">
+        <a href="index.html#faculties" class="nav-link text-white/75 hover:text-white text-sm font-medium transition-colors duration-200 flex items-center gap-1">
+          Courses
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.5;"><polyline points="6 9 12 15 18 9"/></svg>
+        </a>
+        <div class="dropdown-menu">
+          <a href="education.html" class="dropdown-item">Education</a>
+          <a href="executive-education.html" class="dropdown-item">Executive Education</a>
+          <a href="health.html" class="dropdown-item">Health</a>
+          <a href="technology.html" class="dropdown-item">Technology</a>
+        </div>
+      </div>
+
+      <a href="governance.html" class="nav-link text-white/75 hover:text-white text-sm font-medium transition-colors duration-200">Governance</a>
+      <a href="index.html#" class="nav-link text-white/75 hover:text-white text-sm font-medium transition-colors duration-200">Partners</a>
+      <a href="charity.html" class="nav-link text-sm font-medium transition-colors duration-200" style="color: var(--gold-light);">Charity</a>
+      <a href="contact.html" class="nav-link text-white/75 hover:text-white text-sm font-medium transition-colors duration-200">Contact Us</a>
+    </div>
+
+    <a href="index.html#faculties" class="btn btn-gold hidden lg:inline-flex px-5 py-2.5 rounded-md text-sm">
+      View Programmes
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+
+    <button id="hamburger" class="lg:hidden flex flex-col gap-1.5 focus-visible:outline-none" aria-label="Open menu">
+      <span class="w-6 h-0.5 bg-white rounded"></span>
+      <span class="w-6 h-0.5 bg-white rounded"></span>
+      <span class="w-4 h-0.5 bg-white rounded"></span>
+    </button>
+  </div>
+
+  <div id="mobile-menu" style="background: rgba(13,19,33,0.98); backdrop-filter: blur(20px); border-top: 1px solid rgba(255,255,255,0.06);">
+    <div class="max-w-7xl mx-auto px-6 py-6 flex flex-col gap-4">
+      <a href="about.html" class="text-white/80 text-sm font-medium">About Us</a>
+      <a href="index.html#faculties" class="text-white/80 text-sm font-medium">Courses</a>
+      <a href="education.html" class="text-sm font-medium pl-4" style="color: var(--gold-light);">↳ Education</a>
+      <a href="executive-education.html" class="text-sm font-medium pl-4" style="color: var(--gold-light);">↳ Executive Education</a>
+      <a href="health.html" class="text-sm font-medium pl-4" style="color: var(--gold-light);">↳ Health</a>
+      <a href="technology.html" class="text-sm font-medium pl-4" style="color: var(--gold-light);">↳ Technology</a>
+      <a href="governance.html" class="text-white/80 text-sm font-medium">Governance</a>
+      <a href="index.html#" class="text-white/80 text-sm font-medium">Partners</a>
+      <a href="charity.html" class="text-sm font-medium" style="color: var(--gold-light);">Charity</a>
+      <a href="contact.html" class="text-white/80 text-sm font-medium">Contact Us</a>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ===== HERO ===== -->
+<section class="relative overflow-hidden flex items-end" style="min-height: 52vh; background: var(--forest);">
+  <div class="absolute inset-0" style="z-index:0;">
+    <img src="https://placehold.co/1920x700/3a4a35/3a4a35" alt="" class="w-full h-full object-cover" style="opacity: 0.35; object-position: center center;">
+    <div class="absolute inset-0" style="background: linear-gradient(160deg, rgba(58,74,53,0.55) 0%, rgba(13,19,33,0.7) 100%);"></div>
+    <div class="absolute inset-0" style="background: radial-gradient(ellipse at 80% 30%, rgba(185,154,90,0.06) 0%, transparent 55%);"></div>
+  </div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 pb-16 pt-36 w-full">
+    <div class="inline-flex items-center gap-2 mb-5 px-3.5 py-1.5 rounded-full border text-xs font-medium"
+         style="border-color: rgba(185,154,90,0.38); color: var(--gold-light); background: rgba(185,154,90,0.08); letter-spacing: 0.1em;">
+      <span class="w-1.5 h-1.5 rounded-full" style="background: var(--gold-light);"></span>
+      GROSVENOR COLLEGE CHARITY
+    </div>
+    <h1 class="text-4xl sm:text-5xl lg:text-7xl font-bold text-white leading-none mb-4" style="letter-spacing: -0.03em;">
+      Charity
+    </h1>
+    <p class="text-base lg:text-lg text-white/50 font-light" style="max-width: 520px; line-height: 1.6;">
+      Supporting communities through healthcare, education, and long-term partnership.
+    </p>
+  </div>
+</section>
+
+
+<!-- ===== HOSPITAL INTRO ===== -->
+<section class="py-20 lg:py-28 relative overflow-hidden" style="background: var(--forest);">
+  <div class="absolute inset-0" style="background: radial-gradient(ellipse at 90% 50%, rgba(185,154,90,0.06) 0%, transparent 55%), radial-gradient(ellipse at 5% 50%, rgba(0,0,0,0.2) 0%, transparent 50%);"></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+
+      <!-- Left: text -->
+      <div class="lg:col-span-7 reveal">
+        <div class="text-xs font-semibold uppercase tracking-widest mb-3" style="color: var(--gold-light); letter-spacing: 0.16em;">Our Charity Partner</div>
+        <div class="gold-rule mb-6"></div>
+        <h2 class="text-3xl lg:text-4xl font-bold text-white mb-5" style="letter-spacing: -0.022em; line-height: 1.2;">Laligurans Community Hospital, Nepal</h2>
+        <p class="text-lg text-white mb-5" style="line-height: 1.75; font-weight: 500;">
+          Supporting sustainable, Nepalese-led rural healthcare in Mirge village and surrounding communities.
+        </p>
+        <p class="text-base text-white mb-10" style="line-height: 1.82;">
+          Laligurans Community Hospital is supported by British-Nepal Health &amp; Education Trust, with the backing of organisations such as Grosvenor College, a long-term advocate for improving access to healthcare in underserved communities.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="#support" class="btn px-7 py-3.5 rounded-md text-sm font-semibold" style="background: var(--navy); color: #fff; box-shadow: 0 4px 16px rgba(13,19,33,0.35);">
+            Support Our Work
+          </a>
+          <a href="#story" class="btn btn-outline px-7 py-3.5 rounded-md text-sm font-semibold">
+            Learn more
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: circular image -->
+      <div class="lg:col-span-5 flex justify-center lg:justify-end reveal reveal-delay-1">
+        <div class="circle-img" style="width: 320px; height: 320px;">
+          <img src="brand-assets/NCH-2-scaled.jpg" alt="Laligurans Community Hospital" class="w-full h-full object-cover">
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== HOSPITAL STORY ===== -->
+<section id="story" class="py-20 lg:py-28 relative" style="background: #f3f4f6;">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+
+      <!-- Left: long-form content -->
+      <div class="lg:col-span-8 reveal">
+        <h3 class="text-2xl lg:text-3xl font-bold mb-8" style="color: var(--forest); letter-spacing: -0.015em; line-height: 1.3; font-style: italic;">
+          A community hospital built on resilience, partnership, and long-term impact
+        </h3>
+
+        <p class="text-base mb-5" style="color: #374151; line-height: 1.82;">
+          Laligurans Community Hospital is a charitable healthcare project in Mirge village, Dolakha District, Nepal, serving local and regional communities with essential medical care. Supported by British-Nepal Health &amp; Education Trust, the hospital was developed through a partnership between local villagers and UK-based professionals committed to strengthening sustainable, Nepalese-led healthcare.
+        </p>
+        <p class="text-base mb-5" style="color: #374151; line-height: 1.82;">
+          The project began in 2006 with a local health post created to improve access to care in a remote area. After the 2015 Nepal earthquake left that original building unsafe and unusable, the community came together to build a stronger, more resilient facility: Laligurans Community Hospital.
+        </p>
+        <p class="text-base mb-10" style="color: #374151; line-height: 1.82;">
+          Today, the hospital supports people in Mirge and surrounding villages, helping improve access to healthcare where distance, geography, and limited infrastructure can otherwise make treatment difficult to reach.
+        </p>
+
+        <div class="mb-6" style="border-top: 1px solid rgba(58,74,53,0.15); padding-top: 32px;">
+          <h4 class="text-lg font-semibold mb-4" style="color: var(--forest);">Healthcare access for rural Nepal</h4>
+          <p class="text-base mb-4" style="color: #374151; line-height: 1.82;">
+            For many families in rural Nepal, reaching medical care can involve long and difficult journeys. Laligurans Community Hospital helps bring essential healthcare closer to home, supporting the wellbeing of individuals, children, mothers, and older people across the region.
+          </p>
+          <p class="text-base" style="color: #374151; line-height: 1.82;">
+            The hospital exists to provide a practical, lasting healthcare solution that is rooted in local leadership and shaped by community need.
+          </p>
+        </div>
+      </div>
+
+      <!-- Right: sidebar card -->
+      <div class="lg:col-span-4 reveal reveal-delay-1">
+        <div class="story-sidebar-card p-7 lg:p-8">
+          <div class="text-xs font-semibold uppercase tracking-widest mb-4" style="color: var(--forest); letter-spacing: 0.14em;">History</div>
+          <h4 class="text-xl font-bold mb-5" style="color: var(--navy); line-height: 1.3;">From village health post to community hospital</h4>
+          <p class="text-sm mb-4" style="color: #4b5563; line-height: 1.8;">
+            In 2006, local villagers and supporters established a health post in Mirge village to serve nearby communities. It quickly became an important source of basic healthcare for people living in a remote part of Dolakha.
+          </p>
+          <p class="text-sm mb-4" style="color: #4b5563; line-height: 1.8;">
+            Following the devastating earthquake in 2015, the original building was no longer safe to use. Rather than allow healthcare access to be lost, local residents and international supporters worked together to create a new hospital that could meet the area's long-term needs.
+          </p>
+          <p class="text-sm" style="color: #4b5563; line-height: 1.8;">
+            Laligurans Community Hospital is the result of that shared commitment.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== PARTNERSHIP AND SUPPORT ===== -->
+<section class="py-20 lg:py-24 relative overflow-hidden" style="background: var(--navy);">
+  <div class="absolute inset-0" style="background: radial-gradient(ellipse at 50% 0%, rgba(185,154,90,0.06) 0%, transparent 60%), radial-gradient(ellipse at 80% 100%, rgba(58,74,53,0.25) 0%, transparent 55%);"></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="text-center mb-14 reveal">
+      <div class="text-xs font-semibold uppercase tracking-widest mb-3" style="color: var(--gold); letter-spacing: 0.16em;">Working Together</div>
+      <div class="flex justify-center mb-6"><div class="gold-rule"></div></div>
+      <h2 class="text-3xl lg:text-4xl font-bold text-white" style="letter-spacing: -0.022em;">Partnership and Support</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+
+      <div class="partner-card p-8 reveal reveal-delay-1">
+        <h3 class="text-lg font-bold text-white mb-4 text-center" style="line-height: 1.3;">British-Nepal Health &amp;<br>Education Trust</h3>
+        <p class="text-sm text-center" style="color: rgba(255,255,255,0.65); line-height: 1.82;">
+          British-Nepal Health &amp; Education Trust supports Laligurans Community Hospital as part of its wider commitment to community-led development in Nepal. The charity's work focuses on strengthening healthcare and education opportunities through sustainable, locally-driven initiatives.
+        </p>
+      </div>
+
+      <div class="partner-card p-8 reveal reveal-delay-2">
+        <h3 class="text-lg font-bold text-white mb-4 text-center">Grosvenor College</h3>
+        <p class="text-sm text-center" style="color: rgba(255,255,255,0.65); line-height: 1.82;">
+          Grosvenor College is a valued supporter of the charity and a long-term advocate for improving access to healthcare in underserved and disadvantaged communities. Through its support, the clinic helps promote initiatives that expand healthcare access in rural regions such as Dolakha, where medical services are often limited.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== WHAT LALIGURANS STANDS FOR ===== -->
+<section class="py-20 lg:py-28 relative" style="background: var(--cream);">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+
+    <div class="text-center mb-14 reveal">
+      <div class="text-xs font-semibold uppercase tracking-widest mb-3" style="color: var(--gold); letter-spacing: 0.16em;">Core Commitments</div>
+      <div class="flex justify-center mb-6"><div class="gold-rule"></div></div>
+      <h2 class="text-3xl lg:text-4xl font-bold" style="color: var(--navy); letter-spacing: -0.022em;">What Laligurans Community Hospital stands for</h2>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-4xl mx-auto">
+
+      <div class="value-card px-7 py-6 flex items-center justify-center reveal">
+        <p class="text-sm font-medium text-center" style="color: var(--navy); line-height: 1.6;">Sustainable rural healthcare</p>
+      </div>
+
+      <div class="value-card px-7 py-6 flex items-center justify-center reveal reveal-delay-1">
+        <p class="text-sm font-medium text-center" style="color: var(--navy); line-height: 1.6;">Nepalese-led community development</p>
+      </div>
+
+      <div class="value-card px-7 py-6 flex items-center justify-center reveal reveal-delay-2">
+        <p class="text-sm font-medium text-center" style="color: var(--navy); line-height: 1.6;">Long-term support for Mirge and nearby villages</p>
+      </div>
+
+      <div class="value-card px-7 py-6 flex items-center justify-center reveal reveal-delay-3">
+        <p class="text-sm font-medium text-center" style="color: var(--navy); line-height: 1.6;">Resilient rebuilding after the 2015 earthquake</p>
+      </div>
+
+      <div class="value-card px-7 py-6 flex items-center justify-center reveal">
+        <p class="text-sm font-medium text-center" style="color: var(--navy); line-height: 1.6;">Partnership between local communities and international supporters</p>
+      </div>
+
+      <div class="value-card px-7 py-6 flex items-center justify-center reveal reveal-delay-1">
+        <p class="text-sm font-medium text-center" style="color: var(--navy); line-height: 1.6;">Advocacy for healthcare access in underserved populations</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== CTA ===== -->
+<section id="support" class="py-20 lg:py-28 relative" style="background: #f3f4f6;">
+  <div class="max-w-2xl mx-auto px-6 lg:px-10 text-center">
+
+    <div class="reveal">
+      <div class="text-xs font-semibold uppercase tracking-widest mb-3" style="color: var(--gold); letter-spacing: 0.16em;">Get Involved</div>
+      <div class="flex justify-center mb-6"><div class="gold-rule"></div></div>
+      <h2 class="text-3xl lg:text-4xl font-bold mb-6" style="color: var(--navy); letter-spacing: -0.022em;">Support sustainable healthcare in Nepal</h2>
+      <p class="text-base mb-5" style="color: #374151; line-height: 1.82;">
+        By supporting British-Nepal Health &amp; Education Trust, you can help strengthen healthcare access for rural communities served by Laligurans Community Hospital.
+      </p>
+      <p class="text-base mb-10" style="color: #374151; line-height: 1.82;">
+        With the support of partners such as Grosvenor College, the project continues to build a sustainable future for community healthcare in Mirge and surrounding villages.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="contact.html" class="btn px-8 py-4 rounded-md text-sm font-semibold" style="background: var(--navy); color: #fff; box-shadow: 0 4px 16px rgba(13,19,33,0.25);">
+          Support Our Work
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ===== FOOTER ===== -->
+<footer style="background: #07091a;" class="pt-16 pb-8">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-12 pb-12" style="border-bottom: 1px solid rgba(255,255,255,0.07);">
+
+      <div class="md:col-span-5">
+        <div class="mb-5">
+          <img src="brand-assets/GC Invert (4).png" alt="Grosvenor College" style="height: 64px; width: auto;">
+        </div>
+        <p class="text-sm text-white/35 leading-relaxed mb-6" style="line-height: 1.72; max-width: 300px;">
+          Delivering premium, accredited, and real-world postgraduate education to ambitious professionals worldwide.
+        </p>
+        <div class="space-y-1.5">
+          <div class="text-xs font-semibold uppercase tracking-wider mb-2" style="color: rgba(255,255,255,0.3); letter-spacing: 0.12em;">Location</div>
+          <div class="text-xs text-white/30">66 Harley Street, London, UK, W1G 7HD</div>
+          <div class="text-xs font-semibold uppercase tracking-wider mt-3 mb-2" style="color: rgba(255,255,255,0.3); letter-spacing: 0.12em;">Contact</div>
+          <div class="text-xs text-white/30"><a href="mailto:info@grosvenorcollege.com" class="hover:text-white/60 transition-colors">info@grosvenorcollege.com</a></div>
+          <div class="text-xs text-white/30"><a href="tel:+442070825866" class="hover:text-white/60 transition-colors">+44 207 082 5866</a></div>
+        </div>
+      </div>
+
+      <div class="md:col-span-3">
+        <div class="text-xs font-semibold uppercase tracking-widest text-white/40 mb-5" style="letter-spacing: 0.14em;">Quick Links</div>
+        <ul class="space-y-3">
+          <li><a href="about.html" class="text-sm text-white/35 hover:text-white/70 transition-colors duration-200">About Us</a></li>
+          <li><a href="index.html#faculties" class="text-sm text-white/35 hover:text-white/70 transition-colors duration-200">Our Faculties</a></li>
+          <li><a href="education.html" class="text-sm text-white/35 hover:text-white/70 transition-colors duration-200">Education</a></li>
+          <li><a href="health.html" class="text-sm text-white/35 hover:text-white/70 transition-colors duration-200">Health</a></li>
+          <li><a href="governance.html" class="text-sm text-white/35 hover:text-white/70 transition-colors duration-200">Governance</a></li>
+          <li><a href="charity.html" class="text-sm text-white/35 hover:text-white/70 transition-colors duration-200">Charity</a></li>
+          <li><a href="contact.html" class="text-sm text-white/35 hover:text-white/70 transition-colors duration-200">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-4">
+        <div class="text-xs font-semibold uppercase tracking-widest text-white/40 mb-5" style="letter-spacing: 0.14em;">Stay Updated</div>
+        <p class="text-sm text-white/35 mb-5" style="line-height: 1.65;">Subscribe to receive news, events, and programme updates from Grosvenor College.</p>
+        <div class="flex rounded-md overflow-hidden" style="border: 1px solid rgba(255,255,255,0.1);">
+          <input id="footer-email" type="email" placeholder="Your email address"
+            class="flex-1 px-4 py-3 text-sm text-white bg-transparent focus:bg-white/5 transition-colors"
+            style="font-family: 'Inter', sans-serif; min-width: 0;">
+          <button id="footer-subscribe-btn" class="px-5 py-3 text-sm font-semibold flex-shrink-0 transition-opacity hover:opacity-90 active:opacity-80"
+            style="background: linear-gradient(135deg, #c9a84c, #e0c86e); color: #0d1321;">
+            Subscribe
+          </button>
+        </div>
+        <p id="footer-subscribe-msg" style="display:none; color: #86efac; font-size: 13px; margin-top: 10px;">You're subscribed — thank you!</p>
+      </div>
+
+    </div>
+
+    <div class="pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="text-xs text-white/20">&copy; 2026 Grosvenor College. All rights reserved.</p>
+      <div class="flex items-center gap-6">
+        <a href="#" class="text-xs text-white/20 hover:text-white/45 transition-colors duration-200">Privacy Policy</a>
+        <a href="#" class="text-xs text-white/20 hover:text-white/45 transition-colors duration-200">Terms of Use</a>
+        <a href="#" class="text-xs text-white/20 hover:text-white/45 transition-colors duration-200">Cookie Policy</a>
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  hamburger.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+  mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  const footerSubscribeBtn = document.getElementById('footer-subscribe-btn');
+  if (footerSubscribeBtn) {
+    footerSubscribeBtn.addEventListener('click', async () => {
+      const emailInput = document.getElementById('footer-email');
+      const msg = document.getElementById('footer-subscribe-msg');
+      const email = emailInput.value.trim();
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        emailInput.style.outline = '2px solid #f87171';
+        setTimeout(() => emailInput.style.outline = '', 2000);
+        return;
+      }
+      footerSubscribeBtn.disabled = true;
+      footerSubscribeBtn.textContent = '…';
+      const data = new FormData();
+      data.append('email', email);
+      try {
+        const res = await fetch('https://formspree.io/f/mvzdkbpg', { method: 'POST', body: data, headers: { 'Accept': 'application/json' } });
+        if (res.ok) { msg.style.display = 'block'; emailInput.value = ''; }
+      } catch (_) {}
+      footerSubscribeBtn.disabled = false;
+      footerSubscribeBtn.textContent = 'Subscribe';
+    });
+  }
+
+  const coursesNavTrigger = document.getElementById('courses-nav-trigger');
+  if (coursesNavTrigger) {
+    const coursesMenu = coursesNavTrigger.querySelector('.dropdown-menu');
+    const coursesTriggerLink = coursesNavTrigger.querySelector('a');
+    coursesTriggerLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      coursesMenu.classList.toggle('open');
+    });
+    document.addEventListener('click', (e) => {
+      if (!coursesNavTrigger.contains(e.target)) coursesMenu.classList.remove('open');
+    });
+  }
+</script>
+
+</body>
+</html>

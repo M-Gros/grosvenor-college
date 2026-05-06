@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Faculty of Executive Education — Grosvenor College</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Aleo:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #b89a5a;
+      --gold-light: #d4b578;
+      --gold-bright: #c9a84c;
+      --navy: #0d1321;
+      --navy-mid: #1a2540;
+      --cream: #f7f5f0;
+    }
+
+    * { box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: #fff; color: #1c1c2e; margin: 0; }
+    h1, h2, h3, h4 { font-family: 'Aleo', serif; }
+
+    .nav-link { position: relative; }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold-light);
+      transition: width 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .nav-link:hover::after { width: 100%; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.2s, opacity 0.2s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+    .btn-gold {
+      background: linear-gradient(135deg, #c9a84c 0%, #e0c86e 50%, #b8892a 100%);
+      color: #0d1321; font-weight: 600;
+      box-shadow: 0 4px 18px rgba(185,154,90,0.38);
+    }
+    .btn-gold:hover { box-shadow: 0 8px 28px rgba(185,154,90,0.5); opacity: 0.95; }
+    .btn-outline { border: 1px solid rgba(255,255,255,0.2); color: white; }
+    .btn-outline:hover { border-color: rgba(255,255,255,0.45); }
+    .btn-outline-navy { border: 1px solid rgba(13,19,33,0.22); color: var(--navy); }
+    .btn-outline-navy:hover { border-color: rgba(13,19,33,0.5); }
+
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.65s cubic-bezier(0.25,0.46,0.45,0.94), transform 0.65s;
+    }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.08s; }
+    .reveal-delay-2 { transition-delay: 0.16s; }
+    .reveal-delay-3 { transition-delay: 0.24s; }
+
+    .gold-rule { width: 40px; height: 2px; background: linear-gradient(90deg, var(--gold-bright), var(--gold-light)); border-radius: 2px; }
+
+    .grain::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+      opacity: 0.35; pointer-events: none; z-index: 1;
+    }
+
+    .nav-logo { height: 64px; width: auto; }
+    @media (min-width: 768px) { .nav-logo { height: 72px; } }
+
+    #mobile-menu { display: none; }
+    #mobile-menu.open { display: block; }
+
+    .nav-dropdown { position: relative; }
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 12px);
+      left: 50%;
+      transform: translateX(-50%);
+      min-width: 220px;
+      background: rgba(13,19,33,0.97);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 10px;
+      padding: 8px;
+      z-index: 100;
+    }
+    .dropdown-menu.open { display: block; }
+    .dropdown-item {
+      display: block;
+      padding: 9px 14px;
+      border-radius: 7px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      transition: background 0.15s, color 0.15s;
+      white-space: nowrap;
+    }
+    .dropdown-item:hover { background: rgba(255,255,255,0.07); color: white; }
+    .dropdown-item.active { color: var(--gold-light); }
+
+    input:focus { outline: none; }
+
+    @media (max-width: 479px) {
+      .hero-btns { flex-direction: column; }
+      .hero-btns a { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50" style="background: rgba(13,19,33,0.72); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-bottom: 1px solid rgba(255,255,255,0.06);">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 flex items-center justify-between h-20">
+
+    <a href="index.html" class="focus-visible:outline-none">
+      <img src="brand-assets/GC Invert (4).png" alt="Grosvenor College" class="nav-logo">
+    </a>
+
+    <div class="hidden lg:flex items-center gap-8">
+      <a href="about.html" class="nav-link text-white/75 hover:text-white text-sm font-medium transition-colors duration-200">About Us</a>
+
+      <div id="courses-nav-trigger" class="nav-dropdown flex items-center">
+        <a href="index.html#faculties" class="nav-link text-white/75 hover:text-white text-sm font-medium transition-colors duration-200 flex items-center gap-1">
+          Courses
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.5;"><polyline points="6 9 12 15 18 9"/></svg>
+        </a>
+        <div class="dropdown-menu">
+          <a href="education.html" class="dropdown-item">Education</a>
+          <a href="executive-education.html" class="dropdown-item active">Executive Education</a>
+          <a href="health.html" class="dropdown-item">Health</a>
+          <a href="technology.html" class="dropdown-item">Technology</a>
+        </div>
+      </div>
+
+      <a href="governance.html" class="nav-link text-white/75 hover:text-white text-sm font-medium transition-colors duration-200">Governance</a>
+      <a href="#" class="nav-link text-white/75 hover:text-white text-sm font-medium transition-colors duration-200">Partners</a>
+      <a href="#" class="nav-link text-white/75 hover:text-white text-sm font-medium transition-colors duration-200">Charity</a>
+      <a href="contact.html" class="nav-link text-white/75 hover:text-white text-sm font-medium transition-colors duration-200">Contact Us</a>
+    </div>
+
+    <a href="index.html#faculties" class="btn btn-gold hidden lg:inline-flex px-5 py-2.5 rounded-md text-sm">
+      View Programmes
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+
+    <button id="hamburger" class="lg:hidden flex flex-col gap-1.5 focus-visible:outline-none" aria-label="Open menu">
+      <span class="w-6 h-0.5 bg-white rounded"></span>
+      <span class="w-6 h-0.5 bg-white rounded"></span>
+      <span class="w-4 h-0.5 bg-white rounded"></span>
+    </button>
+  </div>
+
+  <div id="mobile-menu" style="background: rgba(13,19,33,0.98); backdrop-filter: blur(20px); border-top: 1px solid rgba(255,255,255,0.06);">
+    <div class="max-w-7xl mx-auto px-6 py-6 flex flex-col gap-4">
+      <a href="about.html" class="text-white/80 text-sm font-medium">About Us</a>
+      <a href="index.html#faculties" class="text-white/80 text-sm font-medium">Courses</a>
+      <a href="education.html" class="text-sm font-medium pl-4" style="color: var(--gold-light);">↳ Education</a>
+      <a href="executive-education.html" class="text-sm font-medium pl-4" style="color: var(--gold-light);">↳ Executive Education</a>
+      <a href="health.html" class="text-sm font-medium pl-4" style="color: var(--gold-light);">↳ Health</a>
+      <a href="technology.html" class="text-sm font-medium pl-4" style="color: var(--gold-light);">↳ Technology</a>
+      <a href="governance.html" class="text-white/80 text-sm font-medium">Governance</a>
+      <a href="#" class="text-white/80 text-sm font-medium">Partners</a>
+      <a href="#" class="text-white/80 text-sm font-medium">Charity</a>
+      <a href="contact.html" class="text-white/80 text-sm font-medium">Contact Us</a>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ===== HERO ===== -->
+<section class="relative grain overflow-hidden" style="background: var(--navy); min-height: 420px; display: flex; flex-direction: column; justify-content: flex-end;">
+  <div class="absolute inset-0" style="z-index:0;">
+    <img src="brand-assets/financial-advisor-holding-presentation-company-boardroom.jpg" alt="" class="w-full h-full object-cover" style="opacity: 0.38; object-position: center center;">
+    <div class="absolute inset-0" style="background: linear-gradient(170deg, rgba(13,19,33,0.4) 0%, rgba(13,19,33,0.75) 55%, rgba(13,19,33,0.98) 100%);"></div>
+    <div class="absolute inset-0" style="background: radial-gradient(ellipse at 75% 25%, rgba(80,110,200,0.10) 0%, transparent 50%), radial-gradient(ellipse at 15% 70%, rgba(185,154,90,0.10) 0%, transparent 45%);"></div>
+  </div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 pt-36 pb-14 w-full">
+    <div class="flex items-center gap-2 mb-6">
+      <a href="index.html" class="flex items-center gap-1.5 text-xs text-white/40 hover:text-white/70 transition-colors duration-200 font-medium">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Home
+      </a>
+      <span class="text-white/20 text-xs">/</span>
+      <a href="index.html#faculties" class="text-xs text-white/40 hover:text-white/70 transition-colors duration-200">Programmes</a>
+      <span class="text-white/20 text-xs">/</span>
+      <span class="text-xs font-medium" style="color: var(--gold-light);">Executive Education</span>
+    </div>
+
+    <div class="inline-flex items-center gap-2 mb-5 px-3.5 py-1.5 rounded-full border text-xs font-medium"
+         style="border-color: rgba(185,154,90,0.38); color: var(--gold-light); background: rgba(185,154,90,0.08); letter-spacing: 0.1em;">
+      <span class="w-1.5 h-1.5 rounded-full" style="background: var(--gold-light);"></span>
+      FACULTY OF EXECUTIVE EDUCATION
+    </div>
+
+    <h1 class="text-4xl sm:text-5xl lg:text-7xl font-bold text-white leading-none mb-4" style="letter-spacing: -0.03em;">
+      Executive Education
+    </h1>
+    <p class="text-base lg:text-lg text-white/50 font-light" style="max-width: 520px; line-height: 1.6;">
+      Leadership programmes for senior professionals navigating transformation, strategy, and organisational change.
+    </p>
+  </div>
+</section>
+
+
+<!-- ===== FACULTY INTRO ===== -->
+<section class="py-16 lg:py-24" style="background: var(--cream);">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+
+      <!-- Text -->
+      <div class="lg:col-span-7 reveal">
+        <div class="text-xs font-semibold uppercase tracking-widest mb-3" style="color: var(--gold); letter-spacing: 0.16em;">About the Faculty</div>
+        <div class="gold-rule mb-6"></div>
+        <h2 class="text-3xl lg:text-4xl font-bold leading-tight mb-6" style="color: var(--navy); letter-spacing: -0.022em;">
+          Faculty of <em style="font-style: normal; color: var(--gold);">Executive Education</em>
+        </h2>
+        <p class="text-base text-gray-600 mb-5" style="line-height: 1.78;">
+          The Executive Education faculty supports professionals seeking to advance leadership judgement and decision-making in an increasingly digital and complex world. Courses are shaped by real executive challenges, with a strong focus on transformation, governance, and organisational direction in the context of rapid technological change.
+        </p>
+        <p class="text-base text-gray-500" style="line-height: 1.78;">
+          Designed for senior leaders, programmes enable participants to refine decision-making, strengthen networks, and lead with clarity, agility, and confidence in high-impact roles shaped by the digital future.
+        </p>
+      </div>
+
+      <!-- Image -->
+      <div class="lg:col-span-5 reveal reveal-delay-1">
+        <div class="relative rounded-2xl overflow-hidden" style="height: 340px; box-shadow: 0 2px 6px rgba(0,0,0,0.06), 0 16px 40px rgba(0,0,0,0.14);">
+          <img src="brand-assets/stylish-young-businessman-wearing-jacket-shirt-background-working-office-with-people-working-with-tablet.jpg"
+               alt="Executive Education" class="w-full h-full object-cover" style="object-position: center top;">
+          <div class="absolute inset-0" style="background: linear-gradient(to bottom, transparent 50%, rgba(13,19,33,0.55) 100%);"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== PROGRAMMES ===== -->
+<section class="py-16 lg:py-24" style="background: #2e4057;">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+
+    <div class="mb-12 reveal">
+      <div class="text-xs font-semibold uppercase tracking-widest mb-3" style="color: var(--gold); letter-spacing: 0.16em;">Programmes</div>
+      <h2 class="text-3xl lg:text-4xl font-bold text-white" style="letter-spacing: -0.022em;">Our Programmes</h2>
+    </div>
+
+    <div class="grid grid-cols-1 gap-8 reveal reveal-delay-1">
+
+      <!-- Programme card -->
+      <div class="rounded-2xl overflow-hidden flex flex-col lg:flex-row" style="box-shadow: 0 2px 8px rgba(0,0,0,0.3), 0 16px 40px rgba(0,0,0,0.4);">
+
+        <!-- Left panel — programme details -->
+        <div class="lg:w-2/5 flex-shrink-0 flex flex-col justify-between p-8 lg:p-10" style="background: #111827;">
+          <div>
+            <span class="inline-block mb-5 px-2.5 py-1 rounded-full text-xs font-semibold" style="background: rgba(185,154,90,0.15); color: var(--gold-light); border: 1px solid rgba(185,154,90,0.3); letter-spacing: 0.06em;">PG DIP</span>
+            <h3 class="text-2xl font-bold text-white mb-3" style="letter-spacing: -0.015em; line-height: 1.2;">Leadership &amp; Strategic Management</h3>
+            <div class="h-px mb-5" style="background: rgba(185,154,90,0.2);"></div>
+            <p class="text-sm font-medium mb-0" style="color: var(--gold-light); line-height: 1.6;">
+              Developing advanced capability in leading others
+            </p>
+          </div>
+          <div class="mt-8">
+            <a href="https://form.jotform.com/260334294769062" target="_blank" rel="noopener" class="btn btn-gold px-6 py-3 rounded-md text-sm">
+              Register Interest
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right panel — description -->
+        <div class="flex-1 p-8 lg:p-10 flex flex-col justify-center bg-white">
+          <p class="text-sm text-gray-600 mb-4" style="line-height: 1.78;">
+            This programme allows learners to develop advanced capability in leading people, strategy, and organisational performance.
+          </p>
+          <p class="text-sm text-gray-500 mb-4" style="line-height: 1.78;">
+            Learners explore leadership theory, decision-making, change management, and ethical practice, applying these concepts to real professional challenges.
+          </p>
+          <p class="text-sm text-gray-400" style="line-height: 1.78;">
+            The programme is designed for current and aspiring leaders seeking to strengthen judgement, influence, and resilience. Graduates emerge equipped to guide teams, navigate uncertainty, and drive purposeful outcomes across a range of organisational settings.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+
+<!-- ===== OUR FACULTY ===== -->
+<section class="py-16 lg:py-24" style="background: var(--cream);">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+
+    <div class="mb-8 reveal">
+      <div class="text-xs font-semibold uppercase tracking-widest mb-3" style="color: var(--gold); letter-spacing: 0.16em;">Meet the Team</div>
+      <div class="gold-rule mb-6"></div>
+      <h2 class="text-3xl lg:text-4xl font-bold mb-4" style="color: var(--navy); letter-spacing: -0.022em;">Our Faculty</h2>
+      <p class="text-base text-gray-500 reveal reveal-delay-1" style="max-width: 560px; line-height: 1.72;">
+        Led by experience and grounded in expertise, our faculty represents the highest standards of professional excellence.
+      </p>
+    </div>
+
+    <div class="reveal reveal-delay-2">
+      <a href="contact.html" class="btn btn-outline-navy px-6 py-3 rounded-md text-sm">
+        Contact Us
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ===== FOOTER ===== -->
+<footer style="background: #07091a;" class="pt-16 pb-8">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-12 pb-12" style="border-bottom: 1px solid rgba(255,255,255,0.07);">
+
+      <div class="md:col-span-5">
+        <div class="mb-5">
+          <img src="brand-assets/GC Invert (4).png" alt="Grosvenor College" style="height: 64px; width: auto;">
+        </div>
+        <p class="text-sm text-white/35 leading-relaxed mb-6" style="line-height: 1.72; max-width: 300px;">
+          Delivering premium, accredited, and real-world postgraduate education to ambitious professionals worldwide.
+        </p>
+        <div class="space-y-1.5">
+          <div class="text-xs font-semibold uppercase tracking-wider mb-2" style="color: rgba(255,255,255,0.3); letter-spacing: 0.12em;">Location</div>
+          <div class="text-xs text-white/30">66 Harley Street, London, UK, W1G 7HD</div>
+          <div class="text-xs font-semibold uppercase tracking-wider mt-3 mb-2" style="color: rgba(255,255,255,0.3); letter-spacing: 0.12em;">Contact</div>
+          <div class="text-xs text-white/30"><a href="mailto:info@grosvenorcollege.com" class="hover:text-white/60 transition-colors">info@grosvenorcollege.com</a></div>
+          <div class="text-xs text-white/30"><a href="tel:+442070825866" class="hover:text-white/60 transition-colors">+44 207 082 5866</a></div>
+        </div>
+      </div>
+
+      <div class="md:col-span-3">
+        <div class="text-xs font-semibold uppercase tracking-widest text-white/40 mb-5" style="letter-spacing: 0.14em;">Quick Links</div>
+        <ul class="space-y-3">
+          <li><a href="about.html" class="text-sm text-white/35 hover:text-white/70 transition-colors duration-200">About Us</a></li>
+          <li><a href="index.html#faculties" class="text-sm text-white/35 hover:text-white/70 transition-colors duration-200">Our Faculties</a></li>
+          <li><a href="education.html" class="text-sm text-white/35 hover:text-white/70 transition-colors duration-200">Education</a></li>
+          <li><a href="executive-education.html" class="text-sm text-white/35 hover:text-white/70 transition-colors duration-200">Executive Education</a></li>
+          <li><a href="technology.html" class="text-sm text-white/35 hover:text-white/70 transition-colors duration-200">Technology</a></li>
+          <li><a href="contact.html" class="text-sm text-white/35 hover:text-white/70 transition-colors duration-200">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-4">
+        <div class="text-xs font-semibold uppercase tracking-widest text-white/40 mb-5" style="letter-spacing: 0.14em;">Stay Updated</div>
+        <p class="text-sm text-white/35 mb-5" style="line-height: 1.65;">Subscribe to receive news, events, and programme updates from Grosvenor College.</p>
+        <div class="flex rounded-md overflow-hidden" style="border: 1px solid rgba(255,255,255,0.1);">
+          <input id="footer-email" type="email" placeholder="Your email address"
+            class="flex-1 px-4 py-3 text-sm text-white bg-transparent focus:bg-white/5 transition-colors"
+            style="font-family: 'Inter', sans-serif; min-width: 0;">
+          <button id="footer-subscribe-btn" class="px-5 py-3 text-sm font-semibold flex-shrink-0 transition-opacity hover:opacity-90 active:opacity-80"
+            style="background: linear-gradient(135deg, #c9a84c, #e0c86e); color: #0d1321;">
+            Subscribe
+          </button>
+        </div>
+        <p id="footer-subscribe-msg" style="display:none; color: #86efac; font-size: 13px; margin-top: 10px;">You're subscribed — thank you!</p>
+      </div>
+
+    </div>
+
+    <div class="pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="text-xs text-white/20">&copy; 2026 Grosvenor College. All rights reserved.</p>
+      <div class="flex items-center gap-6">
+        <a href="#" class="text-xs text-white/20 hover:text-white/45 transition-colors duration-200">Privacy Policy</a>
+        <a href="#" class="text-xs text-white/20 hover:text-white/45 transition-colors duration-200">Terms of Use</a>
+        <a href="#" class="text-xs text-white/20 hover:text-white/45 transition-colors duration-200">Cookie Policy</a>
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  hamburger.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+  mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  // Footer newsletter subscribe
+  const footerSubscribeBtn = document.getElementById('footer-subscribe-btn');
+  if (footerSubscribeBtn) {
+    footerSubscribeBtn.addEventListener('click', async () => {
+      const emailInput = document.getElementById('footer-email');
+      const msg = document.getElementById('footer-subscribe-msg');
+      const email = emailInput.value.trim();
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        emailInput.style.outline = '2px solid #f87171';
+        setTimeout(() => emailInput.style.outline = '', 2000);
+        return;
+      }
+      footerSubscribeBtn.disabled = true;
+      footerSubscribeBtn.textContent = '…';
+      const data = new FormData();
+      data.append('email', email);
+      try {
+        const res = await fetch('https://formspree.io/f/mvzdkbpg', { method: 'POST', body: data, headers: { 'Accept': 'application/json' } });
+        if (res.ok) { msg.style.display = 'block'; emailInput.value = ''; }
+      } catch (_) {}
+      footerSubscribeBtn.disabled = false;
+      footerSubscribeBtn.textContent = 'Subscribe';
+    });
+  }
+
+  // Courses dropdown — click to open/close, click outside to dismiss
+  const coursesNavTrigger = document.getElementById('courses-nav-trigger');
+  if (coursesNavTrigger) {
+    const coursesMenu = coursesNavTrigger.querySelector('.dropdown-menu');
+    const coursesTriggerLink = coursesNavTrigger.querySelector('a');
+    coursesTriggerLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      coursesMenu.classList.toggle('open');
+    });
+    document.addEventListener('click', (e) => {
+      if (!coursesNavTrigger.contains(e.target)) coursesMenu.classList.remove('open');
+    });
+  }
+</script>
+
+</body>
+</html>
